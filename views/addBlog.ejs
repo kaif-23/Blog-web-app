@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head', { title: 'Add New Blog' }) %>
+</head>
+
+<body>
+    <%- include('./partials/nav') %>
+
+    <div class="container mt-5 mb-5"> <!-- Added mb-5 for bottom margin -->
+        <div class="card p-4 shadow-lg mx-auto" style="max-width: 700px;"> <!-- Centered card with shadow -->
+            <h2 class="card-title text-center mb-4 text-primary">Create a New Blog Post</h2>
+            <form action="/blog" method="post" enctype="multipart/form-data">
+                <div class="mb-3">
+                    <label for="coverImage" class="form-label fw-bold">Cover Image</label>
+                    <input type="file" class="form-control" id="coverImage" name="coverImage" aria-describedby="coverImageHelp"
+                        required />
+                    <div id="coverImageHelp" class="form-text text-muted">Upload an eye-catching image for your blog's cover.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="title" class="form-label fw-bold">Title</label>
+                    <input type="text" class="form-control" id="title" name="title" aria-describedby="titleHelp"
+                        value="<%= typeof title !== 'undefined' ? title : '' %>" required placeholder="Enter blog title" />
+                    <div id="titleHelp" class="form-text text-muted">A compelling title will draw readers in.</div>
+                </div>
+                <div class="mb-3">
+                    <label for="body" class="form-label fw-bold">Blog Content</label>
+                    <textarea name="body" class="form-control" id="body" rows="15" required placeholder="Start writing your amazing blog content here..."><%= typeof body !== 'undefined' ? body : '' %></textarea>
+                    <div id="bodyHelp" class="form-text text-muted">Craft your full blog post here.</div>
+                </div>
+                <div class="d-grid gap-2 mt-4"> <!-- Full width button -->
+                    <button class="btn btn-primary btn-lg" type="submit">Publish Blog</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <%- include('./partials/scripts') %>
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <%- include('./partials/head', { title: title || 'Edit Blog' }) %>
+</head>
+
+<body>
+    <%- include('./partials/nav') %>
+
+        <div class="container mt-5 mb-5">
+            <div class="card p-4 shadow-lg mx-auto" style="max-width: 700px;">
+                <h2 class="card-title text-center mb-4 text-primary">Edit Blog Post</h2>
+                <form action="/blog/edit/<%= blog._id %>" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="coverImage" class="form-label fw-bold">Current Cover Image</label>
+                        <% if (blog.coverImageURL) { %>
+                            <img src="<%= blog.coverImageURL %>" class="img-fluid rounded mb-3"
+                                style="max-height: 200px; object-fit: cover; width: 100%;" alt="Current Cover Image"
+                                onerror="this.onerror=null;this.src='https://placehold.co/400x200/e0e0e0/555555?text=No+Image';" />
+                            <% } else { %>
+                                <p class="text-muted">No current cover image.</p>
+                                <% } %>
+                                    <label for="newCoverImage" class="form-label fw-bold mt-3">Upload New Cover Image
+                                        (Optional)</label>
+                                    <input type="file" class="form-control" id="newCoverImage" name="coverImage"
+                                        aria-describedby="newCoverImageHelp" />
+                                    <div id="newCoverImageHelp" class="form-text text-muted">Leave blank to keep current
+                                        image.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-bold">Title</label>
+                        <input type="text" class="form-control" id="title" name="title" aria-describedby="titleHelp"
+                            value="<%= blog.title %>" required placeholder="Enter blog title" />
+                        <div id="titleHelp" class="form-text text-muted">A compelling title will draw readers in.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="body" class="form-label fw-bold">Blog Content</label>
+                        <textarea name="body" class="form-control" id="body" rows="15" required
+                            placeholder="Start writing your amazing blog content here..."><%= blog.body %></textarea>
+                        <div id="bodyHelp" class="form-text text-muted">Craft your full blog post here.</div>
+                    </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <button class="btn btn-primary btn-lg" type="submit">Update Blog</button>
+                        <a href="/blog/<%= blog._id %>" class="btn btn-secondary btn-lg">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <%- include('./partials/scripts') %>
+</body>
+
+</html>
